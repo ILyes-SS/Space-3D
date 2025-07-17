@@ -1,11 +1,5 @@
-import { useState } from "react";
-
 function App() {
-  return (
-    <>
-      <div className="text-4xl">HELLO</div>
-    </>
-  );
+  return <div className="text-4xl paragraph">HELLO</div>;
 }
 
 export default App;

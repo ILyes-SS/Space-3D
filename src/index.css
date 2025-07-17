@@ -1,1 +1,20 @@
 @import "tailwindcss";
+
+@layer base {
+  @font-face {
+    font-family: "venite";
+    src: url("/fonts/Venite.ttf");
+  }
+  @font-face {
+    font-family: "quicksand";
+    src: url("/fonts/Quicksand_Book.otf");
+  }
+}
+@layer utilities {
+  .heading {
+    font-family: "venite";
+  }
+  .paragraph {
+    font-family: "quicksand";
+  }
+}
