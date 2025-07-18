@@ -13,7 +13,13 @@ export function SpaceShip(props) {
   const { nodes, materials, animations } = useGLTF("/models/rocket.glb");
   const { actions } = useAnimations(animations, group);
   return (
-    <group ref={group} {...props} dispose={null}>
+    <group
+      position={[0, -2.8, 0]}
+      scale={1.82}
+      ref={group}
+      {...props}
+      dispose={null}
+    >
       <group name="Sketchfab_Scene">
         <group name="Sketchfab_model" rotation={[Math.PI / 2, 0, -Math.PI]}>
           <group
@@ -68,13 +74,13 @@ export function SpaceShip(props) {
                     geometry={nodes.Payload_Fairing_Material_0.geometry}
                     material={materials.Material}
                   />
-                  <mesh
+                  {/* <mesh
                     name="Payload_Fairing_Material007_0"
                     castShadow
                     receiveShadow
                     geometry={nodes.Payload_Fairing_Material007_0.geometry}
                     material={materials["Material.007"]}
-                  />
+                  /> */}
                   <mesh
                     name="Payload_Fairing_Material002_0"
                     castShadow

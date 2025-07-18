@@ -2,8 +2,8 @@
 
 @layer base {
   @font-face {
-    font-family: "venite";
-    src: url("/fonts/Venite.ttf");
+    font-family: "space";
+    src: url("/fonts/space.ttf");
   }
   @font-face {
     font-family: "quicksand";
@@ -12,9 +12,21 @@
 }
 @layer utilities {
   .heading {
-    font-family: "venite";
+    font-family: "space";
   }
   .paragraph {
     font-family: "quicksand";
+  }
+}
+@theme {
+  --animate-shine: shine 5s linear infinite;
+  @keyframes shine {
+    0% {
+      background-position: 100%;
+    }
+    ,
+    100% {
+      background-position: -100%;
+    }
   }
 }
