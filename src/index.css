@@ -21,7 +21,9 @@
     border: 2px dashed red;
     height: 75dvh;
     min-height: 400px;
-    max-width: 400px;
+    width: fit-content;
+    min-width: 300px;
+    @apply max-[600px]:h-[38dvh];
   }
 }
 @theme {

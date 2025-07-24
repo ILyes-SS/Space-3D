@@ -31,15 +31,17 @@ const Mission = () => {
             start: "clamp(top top)",
             endTrigger: ".third",
             end: "clamp(center center)",
-            scrub: 1,
+            scrub: 2,
             markers: true,
           },
         });
 
-        tl.add(Flip.fit(".box", secondState, flipConfig)).add(
-          Flip.fit(".box", thirdState, flipConfig),
-          "+=0.5"
-        );
+        tl.add(
+          Flip.fit(".box", secondState, {
+            ...flipConfig,
+            onComplete: () => {},
+          })
+        ).add(Flip.fit(".box", thirdState, flipConfig), "+=0.5");
         console.log("TIMELINE: ", tl);
       });
     };
