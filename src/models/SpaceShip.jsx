@@ -7,17 +7,20 @@ Title: rocket4
 
 import { useEffect, useRef } from "react";
 import { useGLTF, useAnimations } from "@react-three/drei";
+import { useAnimation } from "../AnimationContext";
 
 export function SpaceShip(props) {
   const group = useRef();
   const { nodes, materials, animations } = useGLTF("/models/rocket.glb");
   const { actions } = useAnimations(animations, group);
-
-  console.log("Actions:", actions);
+  const { setSpaceShipActions } = useAnimation();
 
   useEffect(() => {
-    actions["Scene"].play();
-  }, []);
+    setSpaceShipActions(actions);
+
+    actions["Scene"].clampWhenFinished = true;
+    actions["Scene"].repetitions = 1;
+  }, [actions, setSpaceShipActions]);
   return (
     <group
       position={[0, -2.8, 0]}
