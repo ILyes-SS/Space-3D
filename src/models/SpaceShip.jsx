@@ -5,13 +5,19 @@ Source: https://sketchfab.com/3d-models/rocket4-34a3604146d34bdb89c754d96dd5fcba
 Title: rocket4
 */
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useGLTF, useAnimations } from "@react-three/drei";
 
 export function SpaceShip(props) {
   const group = useRef();
   const { nodes, materials, animations } = useGLTF("/models/rocket.glb");
   const { actions } = useAnimations(animations, group);
+
+  console.log("Actions:", actions);
+
+  useEffect(() => {
+    actions["Scene"].play();
+  }, []);
   return (
     <group
       position={[0, -2.8, 0]}

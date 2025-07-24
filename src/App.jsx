@@ -1,9 +1,10 @@
 import Particles from "./components/Particles";
 import Hero from "./sections/Hero";
+import Mission from "./sections/Mission";
 function App() {
   return (
     <>
-      <div style={{ width: "100%", height: "100%", position: "absolute" }}>
+      <div style={{ width: "100%", height: "200dvh", position: "absolute" }}>
         <Particles
           particleColors={["#ffffff", "#ffffff"]}
           particleCount={200}
@@ -16,6 +17,7 @@ function App() {
         />
       </div>
       <Hero />
+      <Mission />
     </>
   );
 }

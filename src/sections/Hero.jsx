@@ -53,14 +53,14 @@ const Hero = () => {
   }, []);
 
   return (
-    <section className="bg-black overflow-x-hidden px-7 h-[100dvh] flex items-center justify-center">
-      <div className="max-w-[1000px] h-[75%] w-full flex flex-col min-[600px]:flex-row items-center gap-2">
+    <section className="bg-black px-7 h-[100dvh] flex items-center justify-center">
+      <div className="max-w-[1100px] h-[75%] w-full flex flex-col min-[600px]:flex-row items-center gap-2">
         <div className="flex relative min-w-[55%]   flex-col gap-5">
           <ShinyText
             text="Pioneering the Next Frontier"
             disabled={false}
             speed={10}
-            className="heading head text-3xl md:text-3xl"
+            className="heading head text-3xl md:text-3xl xl:text-4xl"
           />
           <span className="absolute  max-[600px]:translate-y-6 min-[600px]:translate-x-full top-1 right-0">
             <RocketSvg />
@@ -71,7 +71,8 @@ const Hero = () => {
           </p>
           <SpaceBtn />
         </div>
-        <div className="h-full min-h-[400px]">
+
+        <div className="h-full container initial min-h-[400px]">
           <SpaceShipViewer />
         </div>
       </div>
