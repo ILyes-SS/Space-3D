@@ -65,7 +65,7 @@ const Hero = () => {
           <span className="absolute  max-[600px]:translate-y-6 min-[600px]:translate-x-full top-1 right-0">
             <RocketSvg />
           </span>
-          <p className="text-gray-300 para -mt-2 paragraph  md:text-lg">
+          <p className="text-gray-300 para -mt-2 paragraph  md:text-lg xl:text-xl">
             We offer flexible satellite launches and pioneering passenger
             flights, bridging Earth and space for innovators and dreamers.
           </p>

@@ -3,8 +3,16 @@ import { Flip } from "gsap/Flip";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef } from "react";
 import { useAnimation } from "../AnimationContext";
+import CircularGallery from "../components/CircularGallery";
 gsap.registerPlugin(Flip, ScrollTrigger);
 
+const items = [
+  { image: "/images/astronaut-training.jpg", text: "Asronaut Training" },
+  { image: "/images/astronaut.jpg", text: "Moon Landing" },
+  { image: "/images/rocket-launch.jpg", text: "First Mission" },
+  { image: "/images/rocket-launch2.jpg", text: "Latest Mission" },
+  { image: "/images/telescope.jpg", text: "Behind the Scenes" },
+];
 const Mission = () => {
   const flipCtxRef = useRef(null);
   const { spaceShipActions } = useAnimation();
@@ -34,7 +42,7 @@ const Mission = () => {
             start: "clamp(top top)",
             endTrigger: ".fourth",
             end: "clamp(center center)",
-            scrub: 2,
+            scrub: 1,
             markers: true,
           },
         });
@@ -53,7 +61,22 @@ const Mission = () => {
                 console.log("inside callbacks", spaceShipActions["Scene"]);
               }
             },
-            onComplete: () => {},
+            onComplete: () => {
+              gsap.to("#heading1", {
+                opacity: 1,
+                y: 0,
+              });
+
+              gsap.to("#paragraph1", {
+                opacity: 1,
+                y: 0,
+              });
+            },
+            onReverseComplete: () => {
+              if (spaceShipActions && spaceShipActions["Scene"]) {
+                spaceShipActions["Scene"].time = 4;
+              }
+            },
             duration: 2,
           })
         )
@@ -67,6 +90,22 @@ const Mission = () => {
                   setTimeout(() => {
                     spaceShipActions["Scene"].paused = true;
                   }, 4500);
+                }
+              },
+              onComplete: () => {
+                gsap.to("#heading2", {
+                  opacity: 1,
+                  x: 0,
+                });
+
+                gsap.to("#paragraph2", {
+                  opacity: 1,
+                  x: 0,
+                });
+              },
+              onReverseComplete: () => {
+                if (spaceShipActions && spaceShipActions["Scene"]) {
+                  spaceShipActions["Scene"].time = 26;
                 }
               },
               duration: 2,
@@ -84,6 +123,23 @@ const Mission = () => {
                   setTimeout(() => {
                     spaceShipActions["Scene"].paused = true;
                   }, 7000);
+                }
+              },
+              onComplete: () => {
+                gsap.to("#heading3", {
+                  opacity: 1,
+                  y: 0,
+                });
+
+                gsap.to("#earth", {
+                  opacity: 1,
+                  y: 50,
+                  delay: 0.5,
+                });
+              },
+              onReverseComplete: () => {
+                if (spaceShipActions && spaceShipActions["Scene"]) {
+                  spaceShipActions["Scene"].time = 41.5;
                 }
               },
               duration: 2,
@@ -109,10 +165,66 @@ const Mission = () => {
     };
   }, [spaceShipActions]);
   return (
-    <section className=" h-[150dvh]">
-      <div className="container second "></div>
-      <div className="container third "></div>
-      <div className="container fourth "></div>
+    <section className="h-[150dvh] w-full">
+      <div className="bg-black py-2 px-3 max-w-[90%] flex items-center justify-center gap-8">
+        <div className="container second "></div>
+        <div className="text-gray-300">
+          <h1
+            id="heading1"
+            className="heading translate-y-4 opacity-0 text-2xl md:text-3xl xl:text-4xl"
+          >
+            Commercial Spaceflight
+          </h1>
+          <p
+            id="paragraph1"
+            className="paragraph -translate-y-4 opacity-0 mt-5 md:text-lg xl:text-xl"
+          >
+            Suborbital and orbital experiences for researchers <br /> explorers,
+            and private citizens.
+          </p>
+        </div>
+      </div>
+      <div className="bg-black py-2 px-3 flex flex-row-reverse items-center justify-center gap-8">
+        <div className="container third "></div>
+        <div className="text-gray-300">
+          <h1
+            id="heading2"
+            className="heading  opacity-0 translate-x-4 text-2xl md:text-3xl xl:text-4xl"
+          >
+            Path to the Stars: <br /> Groundwork & Flight
+          </h1>
+          <div
+            id="paragraph2"
+            className="paragraph rounded-2xl backdrop-blur-sm bg-white/10 border border-white/20  opacity-0 -translate-x-4 mt-5 md:text-lg xl:text-xl"
+            style={{ position: "relative", height: "500px" }}
+          >
+            <CircularGallery
+              items={items}
+              bend={1}
+              textColor="#ffffff"
+              borderRadius={0.05}
+              scrollEase={0.02}
+            />
+          </div>
+        </div>
+      </div>
+      <div className="bg-black  px-3 overflow-hidden flex py-10 pb-30 flex-col relative -z-1 items-center justify-center gap-8">
+        <div className="text-gray-300">
+          <h1
+            id="heading3"
+            className="heading opacity-0 translate-y-4 text-2xl md:text-3xl xl:text-4xl"
+          >
+            Satellite Launch Services
+          </h1>
+        </div>
+        <div className="container fourth "></div>
+        <img
+          id="earth"
+          className="absolute w-[1100px] max-w-[110%] z-11 translate-y-1/2 opacity-0 bottom-0"
+          src="/images/earth.png"
+          alt="earth"
+        />
+      </div>
     </section>
   );
 };
