@@ -11,10 +11,14 @@ import { useAnimation } from "../AnimationContext";
 
 export function SpaceShip(props) {
   const group = useRef();
+  const animationGroup = useRef();
   const { nodes, materials, animations } = useGLTF("/models/rocket.glb");
   const { actions } = useAnimations(animations, group);
-  const { setSpaceShipActions } = useAnimation();
+  const { setSpaceShipActions, setAnimationGroup } = useAnimation();
 
+  useEffect(() => {
+    if (animationGroup.current) setAnimationGroup(animationGroup.current);
+  }, [animationGroup.current]);
   useEffect(() => {
     setSpaceShipActions(actions);
 
@@ -23,13 +27,14 @@ export function SpaceShip(props) {
   }, [actions, setSpaceShipActions]);
   return (
     <group
+      className="spaceShip"
       position={[0, -2.8, 0]}
       scale={1.82}
       ref={group}
       {...props}
       dispose={null}
     >
-      <group name="Sketchfab_Scene">
+      <group ref={animationGroup} name="Sketchfab_Scene">
         <group name="Sketchfab_model" rotation={[Math.PI / 2, 0, -Math.PI]}>
           <group
             name="1f9d181bff8448a5929d56f6df675dd4fbx"

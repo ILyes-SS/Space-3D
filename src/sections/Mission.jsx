@@ -4,6 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef } from "react";
 import { useAnimation } from "../AnimationContext";
 import CircularGallery from "../components/CircularGallery";
+import { useGSAP } from "@gsap/react";
 gsap.registerPlugin(Flip, ScrollTrigger);
 
 const items = [
@@ -15,9 +16,10 @@ const items = [
 ];
 const Mission = () => {
   const flipCtxRef = useRef(null);
-  const { spaceShipActions } = useAnimation();
+  const { spaceShipActions, animationGroup } = useAnimation();
 
   useEffect(() => {
+    // console.log("this is the animation group ", animationGroup);
     const createTimeline = () => {
       // Clean up previous context
       if (flipCtxRef.current) {
@@ -51,6 +53,18 @@ const Mission = () => {
           Flip.fit(".box", secondState, {
             ...flipConfig,
             onStart: () => {
+              if (animationGroup) {
+                gsap.to(animationGroup.rotation, {
+                  x: 3.1,
+                  delay: 1,
+                  duration: 1,
+                });
+                gsap.to(animationGroup.position, {
+                  y: 3.1,
+                  delay: 0.4,
+                  duration: 3,
+                });
+              }
               if (spaceShipActions && spaceShipActions["Scene"]) {
                 spaceShipActions["Scene"].time = 5.0;
                 spaceShipActions["Scene"].paused = false;
@@ -163,9 +177,9 @@ const Mission = () => {
         flipCtxRef.current.revert();
       }
     };
-  }, [spaceShipActions]);
+  }, [spaceShipActions, animationGroup]);
   return (
-    <section className="h-[150dvh] w-full">
+    <section className="h-[150dvh]  w-full">
       <div className="bg-black py-2 px-3 max-w-[90%] flex items-center justify-center gap-8">
         <div className="container second "></div>
         <div className="text-gray-300">
@@ -186,7 +200,7 @@ const Mission = () => {
       </div>
       <div className="bg-black py-2 px-3 flex flex-row-reverse items-center justify-center gap-8">
         <div className="container third "></div>
-        <div className="text-gray-300">
+        <div className="text-gray-300 ">
           <h1
             id="heading2"
             className="heading  opacity-0 translate-x-4 text-2xl md:text-3xl xl:text-4xl"

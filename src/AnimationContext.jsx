@@ -5,10 +5,16 @@ const AnimationContext = createContext();
 
 export const AnimationProvider = ({ children }) => {
   const [spaceShipActions, setSpaceShipActions] = useState(null);
+  const [animationGroup, setAnimationGroup] = useState(null);
 
   return (
     <AnimationContext.Provider
-      value={{ spaceShipActions, setSpaceShipActions }}
+      value={{
+        spaceShipActions,
+        setSpaceShipActions,
+        animationGroup,
+        setAnimationGroup,
+      }}
     >
       {children}
     </AnimationContext.Provider>
