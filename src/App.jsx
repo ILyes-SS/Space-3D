@@ -1,5 +1,6 @@
 import { AnimationProvider } from "./AnimationContext";
 import Particles from "./components/Particles";
+import Contact from "./sections/Contact";
 import Hero from "./sections/Hero";
 import Mission from "./sections/Mission";
 function App() {
@@ -20,6 +21,7 @@ function App() {
         </div>
         <Hero />
         <Mission />
+        <Contact />
       </AnimationProvider>
     </>
   );
