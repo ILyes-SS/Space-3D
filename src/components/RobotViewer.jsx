@@ -34,13 +34,14 @@ const RobotViewer = () => {
       frameloop="demand"
       dpr={[1, 2]}
       gl={{ preserveDrawingBuffer: true }}
-      className="h-full w-full"
+      className="flex-1 max-h-[85%]"
     >
       <OrbitControls
         maxPolarAngle={Math.PI / 2}
         minPolarAngle={Math.PI / 2}
         enableZoom={false}
         enablePan={false}
+        enableRotate={false}
       />
       <hemisphereLight intensity={1.95} groundColor="gray" />
       <spotLight

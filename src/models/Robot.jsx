@@ -14,11 +14,13 @@ export function Robot(props) {
 
   return (
     <group
+      position={[0, -1, 0]}
       onPointerEnter={(e) => setMeshColor("#42f578")}
       onPointerLeave={(e) => setMeshColor("blue")}
       onClick={(e) => setMeshColor(meshColor == "blue" ? "#42f578" : "blue")}
       scale={0.1}
       {...props}
+      rotation={[0, 2, 0]}
       dispose={null}
     >
       <group name="Sketchfab_model" rotation={[-Math.PI / 2, 0, 0]}>

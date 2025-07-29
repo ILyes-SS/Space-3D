@@ -37,7 +37,7 @@ function Form() {
   };
 
   return (
-    <div className="bg-gray-900 rounded-3xl p-8 border border-blue-500/30 shadow-2xl shadow-blue-500/20">
+    <div className="bg-gray-900 flex-1 max-w-[400px] rounded-3xl p-8 border border-blue-500/30 shadow-2xl shadow-blue-500/20">
       <div className="text-center mb-8">
         <div className="w-12 h-12 mx-auto mb-4 bg-gradient-to-r from-blue-500 to-violet-500 rounded-full flex items-center justify-center">
           <svg
