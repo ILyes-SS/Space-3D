@@ -14,8 +14,9 @@ export function Robot(props) {
 
   return (
     <group
-      onPointerEnter={(e) => setMeshColor("green")}
+      onPointerEnter={(e) => setMeshColor("#42f578")}
       onPointerLeave={(e) => setMeshColor("blue")}
+      onClick={(e) => setMeshColor(meshColor == "blue" ? "#42f578" : "blue")}
       scale={0.1}
       {...props}
       dispose={null}
@@ -92,6 +93,7 @@ export function Robot(props) {
               geometry={nodes.defaultMaterial_20.geometry}
               material={materials["1002"]}
             />
+            {/*here*/}
             <mesh
               name="defaultMaterial_21"
               castShadow

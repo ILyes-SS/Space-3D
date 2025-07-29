@@ -4,7 +4,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef } from "react";
 import { useAnimation } from "../AnimationContext";
 import CircularGallery from "../components/CircularGallery";
-import { useGSAP } from "@gsap/react";
 gsap.registerPlugin(Flip, ScrollTrigger);
 
 const items = [
@@ -179,7 +178,7 @@ const Mission = () => {
     };
   }, [spaceShipActions, animationGroup]);
   return (
-    <section className="h-[150dvh]  w-full">
+    <section className="h-fit  w-full">
       <div className="bg-black py-2 px-3 max-w-[90%] flex items-center justify-center gap-8">
         <div className="container second "></div>
         <div className="text-gray-300">
