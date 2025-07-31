@@ -58,6 +58,14 @@ const Mission = () => {
                   delay: 1,
                   duration: 1,
                 });
+                gsap.to(animationGroup.scale, {
+                  y: 0.4,
+                  x: 0.5,
+                  z: 0.5,
+                  duration: 1.5,
+                  yoyo: true,
+                  repeat: 1,
+                });
                 gsap.to(animationGroup.position, {
                   y: 3.1,
                   delay: 0.4,
@@ -179,7 +187,7 @@ const Mission = () => {
   }, [spaceShipActions, animationGroup]);
   return (
     <section className="h-fit  w-full">
-      <div className="bg-black py-2 px-3 max-w-[90%] flex items-center justify-center gap-8">
+      <div className="bg-black section py-2 px-3 max-w-[90%] flex items-center justify-center gap-8">
         <div className="container second "></div>
         <div className="text-gray-300">
           <h1
@@ -197,7 +205,7 @@ const Mission = () => {
           </p>
         </div>
       </div>
-      <div className="bg-black py-2 px-3 flex flex-row-reverse items-center justify-center gap-8">
+      <div className="bg-black section py-2 px-3 flex flex-row-reverse items-center justify-center gap-8">
         <div className="container third "></div>
         <div className="text-gray-300 ">
           <h1
@@ -221,7 +229,7 @@ const Mission = () => {
           </div>
         </div>
       </div>
-      <div className="bg-black  px-3 overflow-hidden flex py-10 pb-30 flex-col relative -z-1 items-center justify-center gap-8">
+      <div className="bg-black section  px-3 overflow-hidden flex py-10 pb-30 flex-col relative -z-1 items-center justify-center gap-8">
         <div className="text-gray-300">
           <h1
             id="heading3"
