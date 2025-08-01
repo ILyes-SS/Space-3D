@@ -14,7 +14,7 @@ export function Robot(props) {
 
   return (
     <group
-      position={[0, -1, 0]}
+      position={[-0.5, -1, 0]}
       onPointerEnter={(e) => setMeshColor("#42f578")}
       onPointerLeave={(e) => setMeshColor("blue")}
       onClick={(e) => setMeshColor(meshColor == "blue" ? "#42f578" : "blue")}

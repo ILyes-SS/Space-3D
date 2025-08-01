@@ -5,12 +5,17 @@ import Hero from "./sections/Hero";
 import Mission from "./sections/Mission";
 function App() {
   return (
-    <>
+    <div className="relative bg-black overflow-x-hidden">
       <AnimationProvider>
-        <div style={{ width: "100%", height: "200dvh", position: "absolute" }}>
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+          }}
+        >
           <Particles
             particleColors={["#ffffff", "#ffffff"]}
-            particleCount={200}
+            particleCount={600}
             particleSpread={20}
             speed={0.1}
             particleBaseSize={100}
@@ -23,7 +28,7 @@ function App() {
         <Mission />
         <Contact />
       </AnimationProvider>
-    </>
+    </div>
   );
 }
 

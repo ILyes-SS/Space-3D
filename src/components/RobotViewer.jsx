@@ -34,7 +34,7 @@ const RobotViewer = () => {
       frameloop="demand"
       dpr={[1, 2]}
       gl={{ preserveDrawingBuffer: true }}
-      className="flex-1 max-h-[85%]"
+      className="flex-1 max-h-[55%] max-sm:max-w-2/3 max-w-1/2"
     >
       <OrbitControls
         maxPolarAngle={Math.PI / 2}
