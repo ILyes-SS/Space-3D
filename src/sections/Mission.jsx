@@ -18,9 +18,7 @@ const Mission = () => {
   const { spaceShipActions, animationGroup } = useAnimation();
 
   useEffect(() => {
-    // console.log("this is the animation group ", animationGroup);
     const createTimeline = () => {
-      // Clean up previous context
       if (flipCtxRef.current) {
         flipCtxRef.current.revert();
       }
@@ -40,11 +38,10 @@ const Mission = () => {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: ".container.initial",
-            start: "clamp(top top)",
+            start: "clamp(top 10%)",
             endTrigger: ".fourth",
-            end: "clamp(center center)",
-            scrub: 1,
-            markers: true,
+            end: "clamp(center 70%)",
+            scrub: 0.1,
           },
         });
 
@@ -186,38 +183,38 @@ const Mission = () => {
     };
   }, [spaceShipActions, animationGroup]);
   return (
-    <section className="h-fit  w-full">
-      <div className="bg-black section py-2 px-3 max-w-[90%] flex items-center justify-center gap-8">
-        <div className="container second "></div>
-        <div className="text-gray-300">
+    <section className="h-fit w-full">
+      <div className="bg-black max-[600px]:flex-col-reverse max-[600px]:text-center h-[100dvh] section py-2 px-3 flex items-center justify-center gap-8">
+        <div className="container relative max-[600px]:bottom-15  second "></div>
+        <div className="text-gray-300 max-[600px]:-mb-40 ">
           <h1
             id="heading1"
-            className="heading translate-y-4 opacity-0 text-2xl md:text-3xl xl:text-4xl"
+            className="heading z-2 relative translate-y-4 opacity-0 text-2xl md:text-3xl xl:text-4xl"
           >
             Commercial Spaceflight
           </h1>
           <p
             id="paragraph1"
-            className="paragraph -translate-y-4 opacity-0 mt-5 md:text-lg xl:text-xl"
+            className="paragraph z-2 relative -translate-y-4 opacity-0 mt-5 md:text-lg xl:text-xl"
           >
             Suborbital and orbital experiences for researchers <br /> explorers,
             and private citizens.
           </p>
         </div>
       </div>
-      <div className="bg-black section py-2 px-3 flex flex-row-reverse items-center justify-center gap-8">
-        <div className="container third "></div>
-        <div className="text-gray-300 ">
+      <div className="bg-black min-h-[600px] max-[600px]:flex-col-reverse max-[600px]:text-center  h-[100dvh] section py-2 px-3 flex flex-row-reverse items-center justify-center gap-8">
+        <div className="container third  relative max-[600px]:bottom-25 "></div>
+        <div className="text-gray-300 max-[600px]:-mb-60 px-3 h-full  flex flex-col justify-center items-center">
           <h1
             id="heading2"
-            className="heading  opacity-0 translate-x-4 text-2xl md:text-3xl xl:text-4xl"
+            className="heading z-2 relative max-w-[90%] opacity-0 translate-x-4 text-2xl md:text-3xl xl:text-4xl"
           >
             Path to the Stars: <br /> Groundwork & Flight
           </h1>
           <div
             id="paragraph2"
-            className="paragraph rounded-2xl backdrop-blur-sm bg-white/10 border border-white/20  opacity-0 -translate-x-4 mt-5 md:text-lg xl:text-xl"
-            style={{ position: "relative", height: "500px" }}
+            className="paragraph z-2 relative max-[600px]:w-full  w-6/7 rounded-2xl backdrop-blur-sm bg-white/10 border border-white/20  opacity-0 -translate-x-4 mt-5 md:text-lg xl:text-xl"
+            style={{ position: "relative", height: "40%" }}
           >
             <CircularGallery
               items={items}
@@ -229,19 +226,19 @@ const Mission = () => {
           </div>
         </div>
       </div>
-      <div className="bg-black section  px-3 overflow-hidden flex py-10 pb-30 flex-col relative -z-1 items-center justify-center gap-8">
+      <div className="bg-black h-screen  px-3 overflow-hidden flex py-10 pb-30 flex-col relative  items-center justify-center gap-8">
         <div className="text-gray-300">
           <h1
             id="heading3"
-            className="heading opacity-0 translate-y-4 text-2xl md:text-3xl xl:text-4xl"
+            className="heading text-center opacity-0 translate-y-4 text-2xl md:text-3xl xl:text-4xl"
           >
             Satellite Launch Services
           </h1>
         </div>
-        <div className="container fourth "></div>
+        <div className="container min-h-[590px] relative max-[600px]:bottom-25 fourth -mb-50"></div>
         <img
           id="earth"
-          className="absolute w-[1100px] max-w-[110%] z-11 translate-y-1/2 opacity-0 bottom-0"
+          className="absolute w-[1100px] max-w-[110%]  translate-y-1/2 opacity-0 bottom-0"
           src="/images/earth.png"
           alt="earth"
         />
