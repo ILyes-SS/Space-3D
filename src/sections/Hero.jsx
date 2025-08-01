@@ -6,10 +6,8 @@ import DrawSVGPlugin from "gsap/DrawSVGPlugin";
 import RocketSvg from "../components/RocketSvg";
 import { useGSAP } from "@gsap/react";
 import MotionPathPlugin from "gsap/MotionPathPlugin";
-import { MotionPathHelper } from "gsap/MotionPathHelper";
 gsap.registerPlugin(DrawSVGPlugin);
 gsap.registerPlugin(MotionPathPlugin);
-gsap.registerPlugin(MotionPathHelper);
 
 const Hero = () => {
   useGSAP(() => {
@@ -29,7 +27,6 @@ const Hero = () => {
       duration: 5,
       ease: "power1.inOut",
     });
-    // MotionPathHelper.create("#rocket");
   }, []);
 
   useGSAP(() => {
@@ -53,14 +50,14 @@ const Hero = () => {
   }, []);
 
   return (
-    <section className="bg-black px-7 h-[100dvh] flex items-center justify-center">
-      <div className="max-w-[1100px] h-[75%] w-full flex flex-col min-[600px]:flex-row items-center gap-2">
-        <div className="flex relative min-w-[55%]   flex-col gap-5">
+    <section className="bg-black max-[600px]:min-h-[650px]   section px-7 h-[100dvh] flex items-center justify-center">
+      <div className="max-w-[1100px] h-[75%] max-[600px]:min-h-[650px] w-full flex flex-col  min-[600px]:flex-row items-center gap-2">
+        <div className="flex relative min-w-[55%]   flex-col gap-6">
           <ShinyText
             text="Pioneering the Next Frontier"
             disabled={false}
-            speed={10}
-            className="heading head text-3xl md:text-3xl xl:text-4xl"
+            speed={20}
+            className="heading head text-3xl  xl:text-4xl"
           />
           <span className="absolute  max-[600px]:translate-y-6 min-[600px]:translate-x-full top-1 right-0">
             <RocketSvg />
