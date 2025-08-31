@@ -9,8 +9,14 @@
     font-family: "quicksand";
     src: url("/fonts/Quicksand_Book.otf");
   }
+  canvas {
+    touch-action: pan-y !important; /* Allows vertical scrolling */
+  }
 }
 @layer utilities {
+  .canvas {
+    touch-action: pan-y !important; /* Allows vertical scrolling */
+  }
   .heading {
     font-family: "space";
   }

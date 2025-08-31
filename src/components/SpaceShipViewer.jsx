@@ -10,7 +10,7 @@ const SpaceShipViewer = () => {
       frameloop="demand"
       dpr={[1, 2]}
       gl={{ preserveDrawingBuffer: true }}
-      className="h-full w-full box z-1 "
+      className="h-full w-full box z-1 canvas"
     >
       <OrbitControls
         maxPolarAngle={Math.PI / 2}
